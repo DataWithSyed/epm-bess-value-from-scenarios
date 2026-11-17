@@ -89,6 +89,6 @@ See [`docs/assumptions.md`](docs/assumptions.md). The most influential ones are 
 
 ## Series
 
-Part of the [European Power Market Lab](https://github.com/DataWithSyed/eu-power-market-lab). Previous step: [`epm-price-forecast-benchmark`](https://github.com/DataWithSyed/epm-price-forecast-benchmark). Next step: the final lab report and dashboard in the umbrella `report/`.
+Part of the [European Power Market Lab](https://github.com/DataWithSyed/eu-power-market-lab). Previous step: [`epm-price-forecast-benchmark`](https://github.com/DataWithSyed/epm-price-forecast-benchmark). Next and final step: the [lab report and dashboard](https://github.com/DataWithSyed/eu-power-market-lab/blob/main/report/README.md) in the umbrella `report/` (series complete).
 
 MIT licence (code). Data keep their own licences.
