@@ -54,13 +54,37 @@ Findings:
 ![Stack-world valuation](figures/03_model_world_valuation.png)
 ![Cumulative value](figures/04_cumulative_value_2h.png)
 
+## v0.2.0: break-even capex layer (DA arbitrage only)
+
+`scripts/run_breakeven_capex.py` (module `src/epmbess/finance.py`) converts the measured full-window value (×365/304) into the **all-in capex per kWh of usable energy at which NPV = 0**. No capex number is assumed, so the question is: what would a battery have to cost for DA arbitrage alone to pay for itself? All financial inputs are **ASSUMED** (A13–A16): real WACC 6/8/10 %, 15-year life, usable-capacity fade 0/2/3 %/yr with revenue scaling with capacity and no augmentation, fixed O&M 10 €/kW/yr. No LP re-run is needed. Outputs: `results/breakeven_capex.csv` and `breakeven_capex_summary.json`.
+
+Base case (8 %, 2 %/yr fade), €/kWh:
+
+| Signal | 1 h | 2 h | 4 h | 2 h valued inside own price world |
+|---|---|---|---|---|
+| Perfect foresight | 296 | **321** | 293 | 321 |
+| Ensemble + neighbours | 286 | 314 | 288 | 304 |
+| Driver OLS rolling | 285 | 313 | 287 | 193 |
+| Naive D-1 | 258 | 286 | 266 | 321 |
+| Stack C3 (ex-ante) | 236 | 273 | 259 | 197 |
+| Stack M0 (ex-ante) | 209 | 261 | 262 | **173** |
+
+- Across the 9 WACC × fade cases the 2 h PF break-even ranges from **271 to 412 €/kWh**.
+- **2 h has the highest break-even per kWh** in every case. Going to 4 h adds 73 % more €/MW (163.8 k vs 94.8 k€/MW/yr) but needs twice the energy, so 4 h is lower per kWh (293 vs 321 in the base case). For 1 h, the first-hour spread is worth more per kWh, but there is too little of it.
+- Dispatching on the stack C3 instead of the ensemble costs **41 €/kWh** of break-even capex at 2 h (273 vs 314).
+- A planner who **valued** the battery inside the stack M0 price world would accept capex of only 173 €/kWh, 46 % below the 321 a PF settlement supports. Driver OLS dispatches as well as the ML models (313), but its own price world implies just 193.
+- These numbers are break-even thresholds, not a feasibility verdict: no capex benchmark is compared. Revenues are DA-only, from one 10-month window, assumed flat in real terms for 15 years, and price-taking. Cannibalisation and the Nov–Dec months are ignored, and reserve or intraday revenue is excluded.
+
+![Break-even capex](figures/05_breakeven_capex.png)
+
 ## How to run
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                 # 11 tests
+python -m pytest -q                 # 15 tests
 python scripts/run_bess_value.py    # ~1 min single core, < 300 MB RAM; writes results/
 python scripts/make_figures.py      # figures/
+python scripts/run_breakeven_capex.py && python scripts/make_breakeven_figure.py   # v0.2.0 layer
 ```
 
 Outputs: `results/value_by_scenario.csv` (all scenarios × durations × periods), `daily_values.csv.gz`, `bootstrap_differences_2h.csv`, `sensitivity_2h.csv`, `model_world_by_regime_2h.csv`, `model_world_daily_2025_2026.csv.gz` and `summary.json`.

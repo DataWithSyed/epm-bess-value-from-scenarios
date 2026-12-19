@@ -1,0 +1,174 @@
+{
+  "assumptions": {
+    "rates": [
+      0.06,
+      0.08,
+      0.1
+    ],
+    "fades": [
+      0.0,
+      0.02,
+      0.03
+    ],
+    "life_yr": 15,
+    "fom_eur_kw_yr": 10.0,
+    "annualisation": 1.200657894736842,
+    "base": {
+      "rate": 0.08,
+      "fade": 0.02
+    }
+  },
+  "base_case": [
+    {
+      "duration_h": 1.0,
+      "signal": "actual",
+      "annual_realised_eur_per_mw": 49779.3,
+      "breakeven_realised_eur_kwh": 296.3,
+      "breakeven_implied_eur_kwh": 296.3
+    },
+    {
+      "duration_h": 1.0,
+      "signal": "ens",
+      "annual_realised_eur_per_mw": 48512.4,
+      "breakeven_realised_eur_kwh": 286.6,
+      "breakeven_implied_eur_kwh": 274.9
+    },
+    {
+      "duration_h": 1.0,
+      "signal": "ens_nb",
+      "annual_realised_eur_per_mw": 48373.3,
+      "breakeven_realised_eur_kwh": 285.5,
+      "breakeven_implied_eur_kwh": 279.9
+    },
+    {
+      "duration_h": 1.0,
+      "signal": "naive_d1",
+      "annual_realised_eur_per_mw": 44773.3,
+      "breakeven_realised_eur_kwh": 257.9,
+      "breakeven_implied_eur_kwh": 296.1
+    },
+    {
+      "duration_h": 1.0,
+      "signal": "ols_drivers_rolling",
+      "annual_realised_eur_per_mw": 48283.7,
+      "breakeven_realised_eur_kwh": 284.8,
+      "breakeven_implied_eur_kwh": 157.3
+    },
+    {
+      "duration_h": 1.0,
+      "signal": "stack_C3_exante",
+      "annual_realised_eur_per_mw": 41964.7,
+      "breakeven_realised_eur_kwh": 236.3,
+      "breakeven_implied_eur_kwh": 160.2
+    },
+    {
+      "duration_h": 1.0,
+      "signal": "stack_M0_exante",
+      "annual_realised_eur_per_mw": 38403.7,
+      "breakeven_realised_eur_kwh": 209.0,
+      "breakeven_implied_eur_kwh": 135.3
+    },
+    {
+      "duration_h": 2.0,
+      "signal": "actual",
+      "annual_realised_eur_per_mw": 94776.4,
+      "breakeven_realised_eur_kwh": 320.8,
+      "breakeven_implied_eur_kwh": 320.8
+    },
+    {
+      "duration_h": 2.0,
+      "signal": "ens",
+      "annual_realised_eur_per_mw": 92685.1,
+      "breakeven_realised_eur_kwh": 312.7,
+      "breakeven_implied_eur_kwh": 301.1
+    },
+    {
+      "duration_h": 2.0,
+      "signal": "ens_nb",
+      "annual_realised_eur_per_mw": 92908.1,
+      "breakeven_realised_eur_kwh": 313.6,
+      "breakeven_implied_eur_kwh": 304.4
+    },
+    {
+      "duration_h": 2.0,
+      "signal": "naive_d1",
+      "annual_realised_eur_per_mw": 85786.9,
+      "breakeven_realised_eur_kwh": 286.3,
+      "breakeven_implied_eur_kwh": 320.6
+    },
+    {
+      "duration_h": 2.0,
+      "signal": "ols_drivers_rolling",
+      "annual_realised_eur_per_mw": 92631.7,
+      "breakeven_realised_eur_kwh": 312.5,
+      "breakeven_implied_eur_kwh": 193.3
+    },
+    {
+      "duration_h": 2.0,
+      "signal": "stack_C3_exante",
+      "annual_realised_eur_per_mw": 82331.3,
+      "breakeven_realised_eur_kwh": 273.0,
+      "breakeven_implied_eur_kwh": 197.4
+    },
+    {
+      "duration_h": 2.0,
+      "signal": "stack_M0_exante",
+      "annual_realised_eur_per_mw": 79253.4,
+      "breakeven_realised_eur_kwh": 261.2,
+      "breakeven_implied_eur_kwh": 173.0
+    },
+    {
+      "duration_h": 4.0,
+      "signal": "actual",
+      "annual_realised_eur_per_mw": 163803.2,
+      "breakeven_realised_eur_kwh": 292.8,
+      "breakeven_implied_eur_kwh": 292.8
+    },
+    {
+      "duration_h": 4.0,
+      "signal": "ens",
+      "annual_realised_eur_per_mw": 161306.3,
+      "breakeven_realised_eur_kwh": 288.0,
+      "breakeven_implied_eur_kwh": 279.3
+    },
+    {
+      "duration_h": 4.0,
+      "signal": "ens_nb",
+      "annual_realised_eur_per_mw": 161423.1,
+      "breakeven_realised_eur_kwh": 288.2,
+      "breakeven_implied_eur_kwh": 280.4
+    },
+    {
+      "duration_h": 4.0,
+      "signal": "naive_d1",
+      "annual_realised_eur_per_mw": 150072.3,
+      "breakeven_realised_eur_kwh": 266.4,
+      "breakeven_implied_eur_kwh": 292.6
+    },
+    {
+      "duration_h": 4.0,
+      "signal": "ols_drivers_rolling",
+      "annual_realised_eur_per_mw": 160773.1,
+      "breakeven_realised_eur_kwh": 287.0,
+      "breakeven_implied_eur_kwh": 191.6
+    },
+    {
+      "duration_h": 4.0,
+      "signal": "stack_C3_exante",
+      "annual_realised_eur_per_mw": 145945.5,
+      "breakeven_realised_eur_kwh": 258.5,
+      "breakeven_implied_eur_kwh": 199.2
+    },
+    {
+      "duration_h": 4.0,
+      "signal": "stack_M0_exante",
+      "annual_realised_eur_per_mw": 147861.9,
+      "breakeven_realised_eur_kwh": 262.2,
+      "breakeven_implied_eur_kwh": 176.2
+    }
+  ],
+  "pf_2h_range_eur_kwh": [
+    271.23401849815554,
+    411.68478088819165
+  ]
+}

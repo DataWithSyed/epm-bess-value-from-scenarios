@@ -14,3 +14,8 @@
 | A10 | Information set | ex-ante forecasts from step 5 (D-1 12:00); ORACLE stack worlds use realised residual load | Inherited | See step-5 `docs/assumptions.md` |
 | A11 | Annualisation | ×365/304 where a per-year figure is quoted | Labelled scaling | The test window is 10 months (Jan–Oct 2026), not a calendar year; Nov–Dec seasonality is missing |
 | A12 | LP artefacts | simultaneous charge/discharge is not excluded | Known | Standard LP relaxation; with RTE < 1 and positive costs it only occurs at negative prices and is rare |
+| A13 | Discount rate | real WACC 8 % (grid 6 / 8 / 10 %) | **ASSUMED** | Round-number grid, not sourced; v0.2.0 break-even layer only |
+| A14 | Economic life | 15 years, no residual value | **ASSUMED** | Order of magnitude for Li-ion BESS; not a vendor figure |
+| A15 | Capacity fade | 2 %/yr geometric (grid 0 / 2 / 3 %), revenue ∝ usable capacity, no augmentation | **ASSUMED** | Proxy; augmentation capex not modelled |
+| A16 | Fixed O&M | 10 €/kW/yr, not faded | **ASSUMED** | Round number; no source |
+| A17 | Revenue path | measured 2026 Jan–Oct DA value ×365/304 held flat in real terms | **ASSUMED** | Ignores cannibalisation and spread trend |
